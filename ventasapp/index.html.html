@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ventas App | El Sistema Definitivo</title>
+    <style>
+        /* --- CONFIGURACIÓN ESTILO --- */
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #10b981;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --glass: rgba(255, 255, 255, 0.7);
+        }
+
+        * { box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            margin: 0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 { font-weight: 800; margin: 0; }
+        p { color: #475569; font-size: 1.1rem; margin-top: 10px; }
+
+        /* ANIMACIONES */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* HERO SECTION */
+        .hero {
+            background: radial-gradient(circle at top right, #dbeafe, transparent 40%),
+                        radial-gradient(circle at bottom left, #dcfce7, transparent 40%);
+            min-height: 90vh;
+            display: flex; align-items: center; justify-content: center; text-align: center;
+            padding: 20px; position: relative;
+        }
+        .hero-content { max-width: 900px; z-index: 10; }
+        .badge { background: white; color: var(--primary); padding: 5px 15px; border-radius: 50px; font-weight: bold; display: inline-block; margin-bottom: 20px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+        .hero h1 { font-size: clamp(3rem, 6vw, 5rem); background: linear-gradient(to right, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 20px; line-height: 1.1; }
+        
+        .hero-buttons { margin-top: 40px; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .btn { padding: 18px 40px; border-radius: 12px; font-weight: bold; text-decoration: none; transition: all 0.3s ease; font-size: 1.1rem; border: none; cursor: pointer; }
+        .btn-primary { background: var(--dark); color: white; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.2); }
+        .btn-primary:hover { transform: translateY(-3px); background: black; }
+        .btn-outline { background: white; color: var(--dark); border: 2px solid #e2e8f0; }
+        .btn-outline:hover { border-color: var(--dark); }
+
+        /* SECCIÓN COMÚN */
+        .section-padding { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 10px; color: var(--dark); }
+        .section-subtitle { text-align: center; margin-bottom: 60px; color: #64748b; font-size: 1.2rem; }
+
+        /* --- CARACTERÍSTICAS (GRID DE 4) --- */
+        .features-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 30px; 
+        }
+        .feature-card { 
+            text-align: center; padding: 40px 30px; 
+            background: white; border-radius: 20px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); 
+            transition: transform 0.3s; border-bottom: 5px solid var(--primary); 
+        }
+        .feature-card:hover { transform: translateY(-10px); }
+        .icon { font-size: 3rem; margin-bottom: 20px; display: block; }
+        .feature-card h3 { margin-bottom: 10px; font-size: 1.4rem; }
+
+        /* GALERÍA */
+        .screens-section { background-color: #f8fafc; padding-top: 100px; }
+        .feature-row { display: flex; align-items: center; gap: 60px; margin-bottom: 120px; }
+        .feature-row.reverse { flex-direction: row-reverse; }
+        .feature-text { flex: 1; }
+        .feature-text h2 { font-size: 2.5rem; margin-bottom: 20px; color: var(--dark); }
+        .feature-text .step { color: var(--primary); font-weight: bold; text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; margin-bottom: 10px; display: block; }
+        
+        .phone-mockup { flex: 1; max-width: 350px; border: 12px solid #222; border-radius: 40px; overflow: hidden; position: relative; background: black; box-shadow: 50px 50px 100px -20px rgba(0,0,0,0.25); transition: transform 0.5s ease; }
+        .phone-mockup:hover { transform: scale(1.02) rotate(-1deg); }
+        .phone-mockup img { width: 100%; display: block; height: auto; }
+        .phone-mockup::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 120px; height: 25px; background: #222; border-bottom-left-radius: 15px; border-bottom-right-radius: 15px; z-index: 5; }
+
+        /* PRECIO */
+        .pricing { background: var(--dark); color: white; padding: 80px 20px; text-align: center; border-radius: 30px; margin: 20px; position: relative; overflow: hidden; }
+        .glow { position: absolute; width: 400px; height: 400px; background: var(--primary); filter: blur(150px); opacity: 0.4; border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+        .price-card { position: relative; z-index: 2; }
+        .price-tag { font-size: 5rem; font-weight: 900; background: linear-gradient(to bottom, #fff, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .feature-row { flex-direction: column !important; gap: 40px; text-align: center; }
+            .phone-mockup { margin: 0 auto; max-width: 280px; }
+            .hero-buttons { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-content reveal active">
+            <span class="badge">🚀 Versión 2.0 Lanzamiento</span>
+            <h1>Tu Comercio,<br>en el Futuro.</h1>
+            <p>El sistema de gestión offline que reemplaza el cuaderno y la PC.<br>Escaneá, vendé y controlá todo desde tu celular.</p>
+            
+            <div class="hero-buttons">
+                <a href="https://drive.google.com/file/d/1ARRZwNnhCdE-L8LEmWgBWJZm0f9OE0u3/view?usp=drive_link" class="btn btn-outline">⬇️ Probar Demo Gratis</a>
+                <a href="https://wa.me/5493364349309" class="btn btn-primary">🔥 Comprar Licencia Full</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="section-padding reveal">
+        <h2 class="section-title">¿Por qué elegirnos?</h2>
+        <p class="section-subtitle">Las 4 ventajas clave que cambiarán tu negocio.</p>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <span class="icon">🚀</span>
+                <h3>Súper Rápido</h3>
+                <p>Atención veloz usando la cámara como escáner. Olvidate de las filas largas.</p>
+            </div>
+            
+            <div class="feature-card">
+                <span class="icon">📡</span>
+                <h3>100% Offline</h3>
+                <p>Funciona sin internet. Seguí vendiendo aunque se corte el Wi-Fi o la luz.</p>
+            </div>
+
+            <div class="feature-card">
+                <span class="icon">💰</span>
+                <h3>Económico</h3>
+                <p>Sin abonos mensuales ni comisiones. Pagás una vez y el sistema es tuyo.</p>
+            </div>
+
+            <div class="feature-card">
+                <span class="icon">📱</span>
+                <h3>Moderno</h3>
+                <p>Ticket QR ecológico. Ahorrá en papel y sorprendé a tus clientes con tecnología.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery-section">
+        <div class="section-padding">
+            
+            <div class="feature-row reveal">
+                <div class="feature-text">
+                    <span class="step">Paso 1: Vender</span>
+                    <h2>Velocidad de Caja</h2>
+                    <p>Interfaz limpia diseñada para cobrar en segundos. Escaneá códigos de barra usando la cámara o buscá productos manualmente.</p>
+                </div>
+                <div class="phone-mockup">
+                    <img src="vender.jpg" alt="Pantalla de Ventas">
+                </div>
+            </div>
+
+            <div class="feature-row reverse reveal">
+                <div class="feature-text">
+                    <span class="step">Tecnología</span>
+                    <h2>Escáner Inteligente</h2>
+                    <p>Olvidate de comprar pistolas láser caras. Usamos la cámara de tu celular con linterna integrada para depósitos oscuros.</p>
+                </div>
+                <div class="phone-mockup">
+                    <img src="escaner.jpg" alt="Pantalla de Escáner">
+                </div>
+            </div>
+
+            <div class="feature-row reveal">
+                <div class="feature-text">
+                    <span class="step">Ecología</span>
+                    <h2>Ticket Digital QR</h2>
+                    <p>El cliente escanea tu pantalla y se lleva el ticket en su celular. Moderno, rápido y gratis.</p>
+                </div>
+                <div class="phone-mockup">
+                    <img src="ticket.jpg" alt="Ticket QR">
+                </div>
+            </div>
+
+            <div class="feature-row reverse reveal">
+                <div class="feature-text">
+                    <span class="step">Control</span>
+                    <h2>Stock en Tiempo Real</h2>
+                    <p>El sistema te avisa con alertas rojas cuando te quedan pocas unidades. Editá precios y cantidades con un toque.</p>
+                </div>
+                <div class="phone-mockup">
+                    <img src="stock.jpg" alt="Control de Stock">
+                </div>
+            </div>
+
+            <div class="feature-row reveal">
+                <div class="feature-text">
+                    <span class="step">Administración</span>
+                    <h2>Tu Negocio, Blindado</h2>
+                    <p>Cierre de caja diario y libro de historial permanente. Generá reportes en PDF profesionales para mandar al contador.</p>
+                </div>
+                <div class="phone-mockup">
+                    <img src="cierrecaja.jpg" alt="Panel Admin">
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="pricing reveal">
+        <div class="glow"></div>
+        <div class="price-card">
+            <h2>Hacé la mejor inversión para tu negocio</h2>
+            <p style="color: #94a3b8;">Sin abonos mensuales. Sin comisiones.</p>
+            
+            <div class="price-tag">$40.000</div>
+            
+            <a href="https://wa.me/5493364349309?text=Hola,%20quiero%20la%20APP%20ya!" class="btn btn-primary" style="background: white; color: black; margin-top: 30px;">
+                ⚡ OBTENER AHORA
+            </a>
+        </div>
+    </div>
+
+    <footer style="text-align: center; padding: 40px; color: #64748b;">
+        <p>&copy; 2025 WS Software Solutions.</p>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', reveal);
+        function reveal(){
+            var reveals = document.querySelectorAll('.reveal');
+            for(var i = 0; i < reveals.length; i++){
+                var windowheight = window.innerHeight;
+                var revealtop = reveals[i].getBoundingClientRect().top;
+                var revealpoint = 150;
+                if(revealtop < windowheight - revealpoint){
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
